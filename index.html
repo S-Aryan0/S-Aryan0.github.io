@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryan Shahi · Robotics</title>
+<meta name="description" content="Aryan Shahi — robotics, drones and embedded systems engineer. Designs robots end to end: mechanical, electronics and software.">
+<meta property="og:title" content="Aryan Shahi · Robotics portfolio">
+<meta property="og:description" content="Robots, drones and embedded systems — designed, wired and made to work.">
+<meta property="og:image" content="assets/rc26-front.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's lab notebook — precise, data-first, every claim backed by a number.
+   IDEA: a CAD viewport + drawing sheet: slate grid, X/Y/Z axis colours, selection brackets, title-block spec tables, live cursor readout.
+   PICTURE: real builds and renders in bracketed frames; system block diagrams for confidential work.
+   COLOUR and TYPE: slate #12161c ground, ink #e8ecf2; axis red #ff5c5c, green #3ddc97, blue #5b9dff. Archivo 800 titles, Inter body, JetBrains Mono for data.
+   LAYOUT: nav, hero + telemetry stats, current internship modules, Robocon, selected work, more builds, timeline, skills, contact. */
+:root{color-scheme:dark;--bg:#12161c;--bg2:#181d25;--bg3:#1e2430;--line:#2a3240;--grid:rgba(140,160,190,.06);--ink:#e8ecf2;--soft:#c5cdd8;--mute:#8d98a8;--x:#ff5c5c;--y:#3ddc97;--z:#5b9dff;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(rgba(140,160,190,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,190,.035) 1px,transparent 1px);background-size:128px 128px,128px 128px,16px 16px,16px 16px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+a{color:inherit}img,video,svg{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,7vw,100px) 0}
+.lbl{font:500 13px var(--mono);color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.lbl::before{content:"";width:22px;height:2px;background:var(--c,var(--z))}
+.mono{font-family:var(--mono)}
+.tag{display:inline-block;font:500 12.5px var(--mono);padding:3px 9px;border-radius:4px;border:1px solid var(--line);color:var(--soft);background:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--z);transform:translateY(-1px)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.frame{position:relative;border:1px solid var(--line);border-radius:4px;background:var(--bg2);
+ --k:var(--z);background-image:linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k));
+ background-repeat:no-repeat;background-size:14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
+:focus-visible{outline:2px solid var(--z);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,22,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 18px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 11px;border-radius:5px;font:500 14px var(--mono)}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+@media(max-width:640px){.links a.opt{display:none}.nav .btn{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 18V4" stroke="#3ddc97" stroke-width="2.4"/><path d="M4 18h14" stroke="#ff5c5c" stroke-width="2.4"/><path d="M4 18l9-9" stroke="#5b9dff" stroke-width="2.4"/></svg>Aryan Shahi</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#now">Current</a><a class="opt" href="#robocon">Robocon</a><a href="#work">Projects</a><a class="opt" href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="Aryan_Shahi_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 0;position:relative}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--soft);border:1px solid var(--line);background:var(--bg2);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.hero h1{font-size:clamp(46px,7vw,86px);font-weight:800;letter-spacing:-.025em}
+.hero .lead{font-size:clamp(19px,2.2vw,24px);max-width:32ch;margin:18px 0 12px;font-weight:500}
+.hero .meta{font:14px/1.8 var(--mono);color:var(--mute);margin:0 0 26px}
+.hero .meta b{color:var(--soft);font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mosaic{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1.15}
+.mosaic figure{margin:0;overflow:hidden;padding:0}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:10px;bottom:10px;font:500 12px var(--mono);background:rgba(18,22,28,.9);padding:4px 9px;border-radius:4px;display:flex;align-items:center;gap:7px}
+.mosaic figcaption::before{content:"";width:7px;height:7px;border-radius:1px;background:var(--c,var(--y))}
+.hud{position:absolute;right:max(5vw,16px);top:18px;font:12px var(--mono);color:var(--mute);display:flex;gap:14px;pointer-events:none}
+.hud b{color:var(--x);font-weight:500}.hud b+b{color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,60px);border:1px solid var(--line);border-radius:4px;background:var(--bg2)}
+.stat{padding:18px 18px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat small{display:block;font:12px var(--mono);color:var(--mute);margin-bottom:6px}
+.stat b{display:block;font:800 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.htop{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.hud{display:none}}
+</style>
+<section class="hero" id="top">
+  <div class="hud" aria-hidden="true"><span>X <b id="hx">0000</b></span><span>Y <b id="hy">0000</b></span><span>UNITS mm</span></div>
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <span class="status"><i></i>Open to robotics, drone and embedded roles</span>
+        <h1>Aryan Shahi</h1>
+        <p class="lead">I design robots end to end: the CAD, the electronics, and the code that makes them move.</p>
+        <p class="meta"><b>Robotics · Drones · Embedded systems</b><br>B.Tech E&amp;TC @ PICT Pune · 2024–28<br>Mechanical &amp; Design Head, PICT Robotics</p>
+        <div class="cta">
+          <a class="btn pri" href="#now">See current work</a>
+          <a class="btn" href="Aryan_Shahi_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+          <a class="btn" href="https://github.com/S-Aryan0" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="frame"><img src="assets/rc26-front.jpg" style="object-position:62% 50%" alt="Robocon 2026 robot in the practice arena"><figcaption style="--c:var(--y)">ROBOCON_2026 · AIR 9</figcaption></figure>
+        <figure class="frame"><img src="assets/arm.jpg" alt="CAD render of a multi-DOF robotic arm with gripper"><figcaption style="--c:var(--z)">ARM_ASSY.f3d</figcaption></figure>
+        <figure class="frame"><img src="assets/irrigation-solar.jpg" alt="CAD render of a solar-powered soil sensor node with probes"><figcaption style="--c:var(--x)">IOT_NODE.f3d</figcaption></figure>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>RANK</small><b>AIR 9</b><span>ABU Robocon 2026</span></div>
+      <div class="stat"><small>AWARD</small><b>Best Docs</b><span>Robocon 2026 documentation</span></div>
+      <div class="stat"><small>LARGEST AIRFRAME</small><b>4 m</b><span>VTOL wingspan · 16 kg MTOW</span></div>
+      <div class="stat"><small>HEAVIEST PAYLOAD</small><b>150+ kg</b><span>autonomous rover</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.now .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.now .head p{margin:12px 0 0;color:var(--soft);max-width:62ch}
+.co{font:13px/1.7 var(--mono);color:var(--mute);text-align:right}
+.co b{color:var(--ink);font-weight:500}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mod{padding:22px;display:flex;flex-direction:column;gap:14px}
+.mod.wide{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.mod .id{display:flex;justify-content:space-between;gap:10px;font:12px var(--mono);color:var(--mute)}
+.mod .id b{color:var(--c,var(--z));font-weight:500}
+.mod h3{font-size:22px}
+.mod p{margin:0;color:var(--soft);font-size:15.5px}
+.dia{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px}
+.dia svg{width:100%;height:auto}
+.dia text{font-family:var(--mono)}
+.tb{width:100%;border-collapse:collapse;font:13px var(--mono)}
+.tb td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+.tb td:first-child{color:var(--mute);width:42%;white-space:nowrap}
+.tb td:last-child{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.nda{font:12px var(--mono);color:var(--mute);margin-top:22px}
+@media(max-width:900px){.mods{grid-template-columns:1fr}.mod.wide{grid-column:auto;grid-template-columns:1fr}.now .head{grid-template-columns:1fr}.co{text-align:left}}
+</style>
+<section class="band now" id="now">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="lbl" style="--c:var(--y)">current role · apr 2026 → present</div>
+        <h2>Engineering Intern, Drones &amp; Robotics</h2>
+        <p>At Sveltoz Solutions I work across the mechanical, electrical and software stack on five products: a heavy-lift VTOL, an agricultural spraying drone, two autonomous ground robots and a motor characterisation rig. I take each one from CAD through wiring and firmware to field testing.</p>
+      </div>
+      <div class="co"><b>Sveltoz Solutions Pvt. Ltd.</b><br>Pune, IN<br>UAV · UGV · Embedded</div>
+    </div>
+    <div class="mods" id="mods"></div>
+    <p class="nda">Diagrams are simplified illustrations of each system. Product CAD, firmware and photos are confidential company work.</p>
+  </div>
+</section>
+
+<style>
+.rc{background:var(--bg2);border-block:1px solid var(--line)}
+.rc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.rank{display:flex;align-items:flex-end;gap:18px;margin:18px 0 22px}
+.rank b{font:800 clamp(88px,13vw,150px)/.85 Archivo,sans-serif;color:var(--y)}
+.rank span{font:13px/1.6 var(--mono);color:var(--mute);padding-bottom:10px;max-width:22ch}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:12px;color:var(--soft)}
+.pts li{padding-left:22px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--y)}
+.pts strong{color:var(--ink)}
+.next{margin-top:22px;padding:14px 16px;border:1px dashed var(--line);border-radius:4px;font-size:15px;color:var(--soft)}
+.next b{color:var(--z);font:500 14px var(--mono)}
+.rcm{background:var(--bg);padding:8px}
+@media(max-width:860px){.rc .wrap{grid-template-columns:1fr}.rcm{order:-1}}
+</style>
+<section class="rc band" id="robocon">
+  <div class="wrap">
+    <div>
+      <div class="lbl" style="--c:var(--y)">team project · sep 2025 → jul 2026</div>
+      <h2>ABU Robocon 2026, IIT Delhi</h2>
+      <div class="rank"><b>9</b><span>All India Rank<br>+ Best Documentation Award</span></div>
+      <ul class="pts">
+        <li><strong>Dual-robot system, ~50 kg combined (22.75 kg + 25.84 kg).</strong> Co-designed in Fusion 360, including an autonomous robot that climbs 40 cm steps. Weight distribution and rigidity were tuned through 3D-printed prototypes.</li>
+        <li><strong>Distributed control:</strong> a Raspberry Pi and ESP32 master–slave network handling LiDAR, optical encoders and cameras.</li>
+        <li><strong>Custom power distribution board</strong> with inline fuse protection for the high-current actuators.</li>
+        <li>Completed the Tic-Tac-Toe rack during matches to reach the full game win condition.</li>
+      </ul>
+      <p class="next"><b>ROBOCON_2027 //</b> I'm leading mechanical design for the next robot, including a working autonomous stair climber. The details stay under wraps until the contest in July 2027.</p>
+    </div>
+    <div class="media rcm frame" style="--k:var(--y)">
+      <div class="gal">
+        <div><img data-zoom src="assets/rc26-front.jpg" alt="Robocon 2026 robot with rack-and-pinion lifts and 3D-printed grippers in the PICT practice arena"><span class="cap">Twin rack lifts and grippers, practice arena</span></div>
+        <div><img data-zoom src="assets/rc26-robot2.jpg" alt="Second Robocon 2026 robot on a weighing scale reading 25.84 kg"><span class="cap">Weigh-in: 25.84 kg</span></div>
+        <div><img data-zoom src="assets/rc26-robot1.jpg" alt="Robocon 2026 robot on a weighing scale reading 22.75 kg"><span class="cap">Weigh-in: 22.75 kg</span></div>
+        <div><img data-zoom src="assets/rc26-top.jpg" alt="Top view of the robot chassis with aluminium extrusions, mecanum wheels and gear racks"><span class="cap">Top view: extrusion frame, mecanum drive, racks</span></div>
+        <div><img data-zoom src="assets/rc26-side.jpg" alt="Side view of the robot showing control boards, wiring and lift mechanism"><span class="cap">Electronics deck and lift mechanism</span></div>
+        <div><img data-zoom src="assets/rc26-arena.jpg" alt="Robot being measured for size checks in front of the practice arena"><span class="cap">Size check before submission</span></div>
+        <div><img data-zoom class="fit" src="assets/robocon26-cert.jpg" alt="DD-Robocon 2026 certificate of participation for Aryan Shahi, PICT Robotics, IIT Delhi"><span class="cap">Participation certificate, IIT Delhi</span></div>
+      </div>
+      <span class="count">01 / 07</span><div class="gnav"><button aria-label="Previous image" data-d="-1">‹</button><button aria-label="Next image" data-d="1">›</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.head2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.head2 p{margin:10px 0 0;max-width:56ch;color:var(--soft)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:500 13px var(--mono);min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .media{order:2}
+.proj[hidden]{display:none}
+.media{position:relative}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;border-radius:3px;background:#0e1116;overflow:hidden;cursor:zoom-in;position:relative}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover}
+.gal img.fit,.gal video{object-fit:contain}
+.media.frame{padding:8px}
+.gnav{position:absolute;right:18px;bottom:18px;display:flex;gap:6px}
+.gnav button{width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:rgba(18,22,28,.9);color:var(--ink);font-size:18px;cursor:pointer}
+.count{position:absolute;left:18px;bottom:18px;font:12px var(--mono);background:rgba(18,22,28,.9);padding:5px 9px;border-radius:4px}
+.cap{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);font:500 12px var(--mono);background:rgba(18,22,28,.9);padding:5px 9px;border-radius:4px}
+.info .kind{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.info h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
+.info p{margin:0 0 14px;color:var(--soft)}
+.role{font-size:15px;border-left:2px solid var(--z);padding-left:12px}
+.info .tb{margin:16px 0}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .media{order:0}}
+</style>
+<section class="band" id="work" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head2">
+      <div><div class="lbl" style="--c:var(--x)">personal, research &amp; competition builds</div><h2>Selected projects</h2><p>Hardware I designed and built myself or led within a team. Click any image to enlarge.</p></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button aria-pressed="true" data-f="all">all</button><button aria-pressed="false" data-f="robotics">robotics</button><button aria-pressed="false" data-f="embedded">embedded/iot</button><button aria-pressed="false" data-f="cad">mech design</button>
+      </div>
+    </div>
+    <div id="projects"></div>
+  </div>
+</section>
+
+<style>
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{overflow:hidden;display:flex;flex-direction:column;padding:8px}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;cursor:zoom-in;border-radius:3px}
+.card .ph{aspect-ratio:16/10;display:grid;place-items:center;background:#0e1116;border-radius:3px}
+.card .ph svg{width:52%;height:auto}
+.card .in{padding:14px 10px 10px}
+.card h3{font-size:19px;margin:10px 0 8px}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="lbl">earlier builds</div>
+    <div class="mini">
+      <article class="card frame" style="--k:var(--line)">
+        <img data-zoom src="assets/line-follower.jpg" alt="Line-following robot with an LSA08 sensor array and Arduino Nano">
+        <div class="in"><span class="tag">mar 2025 · control</span><h3>PID line-following robot</h3><p>Arduino Nano with an LSA08 IR sensor array and PID control. I tuned the gains to cut oscillation and keep tracking stable at high speed.</p></div>
+      </article>
+      <article class="card frame" style="--k:var(--line)">
+        <div class="ph"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="18" width="108" height="44" rx="6" fill="none" stroke="#5b9dff" stroke-width="2"/><rect x="24" y="30" width="72" height="20" rx="3" fill="none" stroke="#3ddc97" stroke-width="2" stroke-dasharray="4 3"/><text x="60" y="44" fill="#e8ecf2" font-family="JetBrains Mono" font-weight="700" font-size="10" text-anchor="middle">MH12 AB</text><text x="96" y="27" fill="#3ddc97" font-family="JetBrains Mono" font-size="6" text-anchor="end">plate 0.97</text><path d="M2 10h12M2 10v12M118 10h-12M118 10v12M2 70h12M2 70V58M118 70h-12M118 70V58" stroke="#ff5c5c" stroke-width="2" fill="none"/></svg></div>
+        <div class="in"><span class="tag">aug 2025 · computer vision</span><h3>Automatic number plate detection</h3><p>A real-time pipeline using fine-tuned YOLOv8, OpenCV and Tesseract OCR, with perspective correction and adaptive thresholding. It runs at 25+ FPS, with about 18% better OCR accuracy and 50% less manual logging.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--bg2);border-block:1px solid var(--line)}
+.job{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.job .when{font:13px/1.7 var(--mono);color:var(--mute)}
+.job .when b{display:block;color:var(--ink);font:800 19px Archivo,sans-serif;margin-bottom:4px}
+.job h3{font-size:20px;margin-bottom:4px}
+.job .sub{color:var(--mute);font:13px var(--mono);margin:0 0 12px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--soft)}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="exp band" id="experience">
+  <div class="wrap">
+    <div class="lbl">timeline</div>
+    <h2 style="margin-bottom:28px">Experience</h2>
+    <div class="job">
+      <div class="when"><b>Sveltoz Solutions</b>2026-04 → present</div>
+      <div><h3>Engineering Intern, Drones &amp; Robotics</h3><p class="sub">mechanical · electrical · software</p>
+        <ul><li>VTOL UAV, agricultural spraying drone, Navi-go autonomous rover, ROVEE surveillance UGV and a universal motor test bench. <a href="#now">Details above ↑</a></li></ul></div>
+    </div>
+    <div class="job">
+      <div class="when"><b>QodeAris</b>2025-11 → 2026-06</div>
+      <div><h3>Research Intern, Robotics &amp; Embedded Systems</h3><p class="sub">hardware · sensors · electronics</p>
+        <ul>
+          <li>Modelled rover chassis and multi-DOF robotic arm assemblies in Fusion 360. Drew KiCAD schematics with SPI and I²C buses for motor drivers, voltage regulation and MCU interfaces.</li>
+          <li>Programmed autonomous rover navigation with closed-loop PID in C++ and Embedded C, fusing wheel encoder, IMU and 1D LiDAR data for path tracking and obstacle avoidance.</li>
+          <li>Wrote low-power C++ firmware for soil-moisture, microclimate and rainfall monitoring nodes in custom weatherproof enclosures.</li>
+        </ul></div>
+    </div>
+    <div class="job">
+      <div class="when"><b>PICT Robotics Club</b>2024-11 → present</div>
+      <div><h3>Mechanical &amp; Design Head</h3><p class="sub">abu robocon 2025 · 2026 · 2027</p>
+        <ul><li>I lead mechanical design, fabrication and prototyping across club projects, and I'm now heading the Robocon 2027 robot design.</li>
+          <li>Part of the team that reached AIR 9 and won the Best Documentation Award at Robocon 2026.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:clamp(24px,4vw,36px)}
+.sk>div{padding:18px}
+.sk h3{font:500 13px var(--mono);color:var(--mute);margin-bottom:12px;display:flex;justify-content:space-between}
+.sk h3 b{color:var(--c);font-weight:500}
+.sk p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.certs{margin-top:36px;padding:0;list-style:none}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.certs span{font:13px var(--mono);color:var(--mute);white-space:nowrap}
+@media(max-width:560px){.certs li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="lbl">toolchain</div>
+    <h2>Skills</h2>
+    <div class="sk" id="skillgrid"></div>
+    <div class="lbl" style="margin-top:48px">certifications</div>
+    <ul class="certs">
+      <li>eLSI Embedded Systems &amp; Robotics<span>IIT Bombay e-Yantra · 2026-03</span></li>
+      <li>Introduction to Internet of Things<span>IIT Bombay · 2025-01</span></li>
+      <li>Basics of Robotics<span>Siemens · 2025-01</span></li>
+      <li>Generative AI Fundamentals<span>IBM · 2024-07</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--bg2);border-top:1px solid var(--line)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.ct h2{font-size:clamp(32px,5vw,52px)}
+.ct p{color:var(--soft);max-width:48ch}
+.ways{display:grid;gap:10px}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:1px solid var(--line);border-radius:4px;background:var(--bg);text-decoration:none;font-weight:600}
+.ways a:hover{border-color:var(--y)}
+.ways small{font:13px var(--mono);color:var(--mute);overflow-wrap:anywhere;text-align:right}
+footer{padding:24px 0;color:var(--mute);font:13px var(--mono);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
+</style>
+<section class="ct band" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="lbl" style="--c:var(--y)">contact</div>
+      <h2>Let's build something that works.</h2>
+      <p>I'm looking for internships and roles in robotics, drones and embedded systems: work where I design the hardware and then make it run.</p>
+    </div>
+    <div class="ways">
+      <a href="mailto:aryanshahi20051@gmail.com">Email <small>aryanshahi20051@gmail.com</small></a>
+      <a href="https://www.linkedin.com/in/aryan-shahi-1764a832a/" target="_blank" rel="noopener">LinkedIn <small>in/aryan-shahi ↗</small></a>
+      <a href="https://github.com/S-Aryan0" target="_blank" rel="noopener">GitHub <small>github.com/S-Aryan0 ↗</small></a>
+      <a href="Aryan_Shahi_Resume.pdf" target="_blank" rel="noopener">Resume <small>PDF ↓</small></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Aryan Shahi · Pune, IN</span><span>built with HTML · CSS · JS</span></div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,10,14,.95);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:88vh;border-radius:4px}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button aria-label="Close">✕</button><img alt=""></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tb=rows=>`<table class="tb"><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+const chips=a=>`<div class="chips">${a.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+
+/* ---------- block-diagram renderer (viewBox 400 wide) ---------- */
+const C={x:'#ff5c5c',y:'#3ddc97',z:'#5b9dff',m:'#8d98a8'};
+function blocks(h,nodes,edges,extra=''){
+  const N={};nodes.forEach(n=>N[n[0]]=n);
+  const cx=n=>n[1]+n[3]/2, cy=n=>n[2]+14;
+  const port=(a,b)=>{const A=N[a],B=N[b];
+    if(Math.abs(cy(A)-cy(B))<4) return cx(A)<cx(B)?[A[1]+A[3],cy(A),B[1],cy(B)]:[A[1],cy(A),B[1]+B[3],cy(B)];
+    return cy(A)<cy(B)?[cx(A),A[2]+28,cx(B),B[2]]:[cx(A),A[2],cx(B),B[2]+28];};
+  const e=edges.map(([a,b,c,l])=>{const [x1,y1,x2,y2]=port(a,b);const col=C[c||'m'];
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="1.5" marker-end="url(#ah${c||'m'})"/>`+(l?`<text x="${(x1+x2)/2+3}" y="${(y1+y2)/2-4}" font-size="9" fill="${col}">${esc(l)}</text>`:'');}).join('');
+  const n=nodes.map(([id,x,y,w,label,c])=>`<rect x="${x}" y="${y}" width="${w}" height="28" rx="3" fill="#181d25" stroke="${C[c||'m']}" stroke-width="1.3"/><text x="${x+w/2}" y="${y+18}" font-size="10.5" fill="#e8ecf2" text-anchor="middle">${esc(label)}</text>`).join('');
+  const defs=`<defs>${Object.entries(C).map(([k,v])=>`<marker id="ah${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="${v}"/></marker>`).join('')}</defs>`;
+  return `<svg viewBox="0 0 400 ${h}" role="img">${defs}${extra}${e}${n}</svg>`;
+}
+
+/* VTOL: generic quadplane plan view with span dimension */
+const vtol=`<svg viewBox="0 0 400 210" role="img" aria-label="Generic quadplane VTOL layout with 4000 mm wingspan dimension">
+<g stroke="#5b9dff" stroke-width="1.4" fill="none">
+<path d="M200 38 C207 38 210 50 210 64 L210 150 L204 178 L196 178 L190 150 L190 64 C190 50 193 38 200 38Z"/>
+<path d="M190 84 L22 92 L22 104 L190 106 M210 84 L378 92 L378 104 L210 106"/>
+<path d="M196 170 L160 182 L160 188 L196 184 M204 170 L240 182 L240 188 L204 184"/>
+<path d="M120 70 L120 132 M280 70 L280 132" stroke-dasharray="0"/></g>
+<g fill="none" stroke="#3ddc97" stroke-width="1.2"><circle cx="120" cy="70" r="16"/><circle cx="120" cy="132" r="16"/><circle cx="280" cy="70" r="16"/><circle cx="280" cy="132" r="16"/></g>
+<g fill="#3ddc97"><circle cx="120" cy="70" r="2.5"/><circle cx="120" cy="132" r="2.5"/><circle cx="280" cy="70" r="2.5"/><circle cx="280" cy="132" r="2.5"/></g>
+<path d="M200 186 v10" stroke="#ff5c5c" stroke-width="1.4"/><circle cx="200" cy="198" r="4" fill="none" stroke="#ff5c5c" stroke-width="1.2"/>
+<g stroke="#ff5c5c" stroke-width="1"><path d="M22 18 V86 M378 18 V86"/><path d="M22 24 H378"/><path d="M22 24 l8 -3 v6z M378 24 l-8 -3 v6z" fill="#ff5c5c"/></g>
+<rect x="166" y="16" width="68" height="16" fill="#12161c"/><text x="200" y="28" font-size="11" fill="#ff5c5c" text-anchor="middle">4000 mm</text>
+<text x="300" y="164" font-size="9" fill="#3ddc97">4× lift rotors</text><text x="214" y="204" font-size="9" fill="#ff5c5c">pusher</text>
+<text x="22" y="160" font-size="9" fill="#8d98a8">CFD: L/D optimised</text></svg>`;
+
+const M=[
+ {id:'SVZ-01',c:'z',wide:1,title:'Heavy-lift VTOL UAV',
+  desc:'A custom fixed-wing VTOL that takes off like a multirotor and cruises like a plane. I\'m designing the airframe from scratch: aerodynamic simulations in Autodesk CFD to push up the lift-to-drag ratio, then iterating the structure in Fusion 360 and validating parts with 3D-printed rapid prototypes.',
+  dia:vtol,
+  spec:[['Wingspan','4 m'],['Empty weight','~11 kg'],['MTOW','16 kg'],['Payload','~5 kg'],['Analysis','Autodesk CFD · L/D'],['Build','Fusion 360 → 3D-printed prototypes']],
+  stack:['Airframe design','Aerodynamics','CFD','Fusion 360','Rapid prototyping']},
+ {id:'SVZ-02',c:'y',title:'Agricultural spraying drone',
+  desc:'A 10 L pesticide-spraying multirotor. I designed the structural and mounting components and integrated the full propulsion and avionics stack, then validated stable flight and spray-system reliability.',
+  dia:blocks(150,[['bat',8,10,70,'LiPo pack','x'],['pdb',112,10,70,'PDB','x'],['esc',216,10,70,'ESC ×n','x'],['mot',318,10,74,'Motors','x'],['fc',112,96,70,'Flight ctrl','z'],['sen',8,96,70,'GPS / IMU','z'],['pump',318,96,74,'10 L pump','y']],
+    [['bat','pdb','x'],['pdb','esc','x'],['esc','mot','x'],['sen','fc','z'],['fc','esc','z','PWM'],['fc','pump','y','spray']]),
+  spec:[['Tank','10 L'],['Role','structure + system integration'],['Integrated','propulsion · power · ESC · FC · sensors'],['Validation','stable flight · spray reliability']],
+  stack:['Multirotor','Power distribution','Flight controller','Fusion 360']},
+ {id:'SVZ-03',c:'y',title:'Navi-go autonomous rover',
+  desc:'An autonomous ground rover for heavy loads. I designed and built it, then upgraded the drivetrain to high-torque BLDC hub motors for quiet, heavy-load operation. It maps and navigates on its own with ROS 2, LiDAR SLAM and OpenCV.',
+  dia:blocks(150,[['lid',8,10,80,'2D LiDAR','z'],['cam',8,96,80,'Camera','z'],['slam',126,10,84,'SLAM','y'],['cv',126,96,84,'OpenCV','y'],['plan',248,52,70,'Planner','y'],['drv',336,52,58,'BLDC','x']],
+    [['lid','slam','z'],['cam','cv','z'],['slam','plan','y','/map'],['cv','plan','y'],['plan','drv','x']],
+    '<text x="200" y="146" font-size="9" fill="#8d98a8" text-anchor="middle">ROS 2 graph (simplified)</text>'),
+  spec:[['Payload','150+ kg'],['Runtime','~2–3 h per charge'],['Drive','high-torque BLDC hub motors'],['Autonomy','ROS 2 · LiDAR SLAM · OpenCV']],
+  stack:['ROS 2','SLAM','OpenCV','BLDC drive','Mechanical design']},
+ {id:'SVZ-04',c:'x',title:'ROVEE surveillance UGV',
+  desc:'A tank-drive surveillance robot. I designed the mechanical chassis and the full electronics around an ESP32-P4, which streams live 1080p video to a browser and records onboard. A servo-tilted camera widens the vertical field of view.',
+  dia:`<svg viewBox="0 0 400 150" role="img" aria-label="Camera field of view: 75 degree lens on a 90 degree servo tilt">
+   <rect x="20" y="96" width="120" height="30" rx="6" fill="#181d25" stroke="#8d98a8" stroke-width="1.3"/><circle cx="38" cy="126" r="9" fill="none" stroke="#8d98a8"/><circle cx="122" cy="126" r="9" fill="none" stroke="#8d98a8"/><path d="M38 135 H122" stroke="#8d98a8"/>
+   <rect x="66" y="80" width="24" height="16" rx="2" fill="#181d25" stroke="#ff5c5c" stroke-width="1.3"/><circle cx="90" cy="88" r="3" fill="#ff5c5c"/>
+   <path d="M90 88 L330 30 A248 248 0 0 1 336 128 Z" fill="rgba(91,157,255,.12)" stroke="#5b9dff" stroke-width="1"/>
+   <path d="M90 88 L300 -10" stroke="#ff5c5c" stroke-dasharray="3 3" stroke-width="1"/>
+   <text x="250" y="86" font-size="10" fill="#5b9dff">75° lens</text><text x="96" y="40" font-size="10" fill="#ff5c5c">+ 90° servo tilt ↗</text>
+   <text x="160" y="146" font-size="10" fill="#3ddc97">≈130° effective vertical FOV</text>
+   <text x="20" y="76" font-size="9" fill="#8d98a8">ESP32-P4 · 1080p30</text></svg>`,
+  spec:[['MCU','ESP32-P4'],['Video','1080p @ 30 FPS live web stream'],['Storage','onboard recording'],['Vertical FOV','~130° (90° servo + 75° lens)'],['Drive','tank (skid-steer)']],
+  stack:['ESP32-P4','Video streaming','Servo control','Chassis design']},
+ {id:'SVZ-05',c:'z',title:'Universal motor test bench',
+  desc:'A rig that characterises any drone or robot motor, CAN or PWM. An ESP32-S3 logs thrust from a load cell, power over I²C, and voltage, current, RPM and temperature over CAN. It serves a secured Wi-Fi dashboard with live graphs, exports PDF and CSV reports, and has watchdog and E-stop cutoffs for safety.',
+  dia:blocks(196,[['lc',6,10,118,'Load cell: thrust','y'],['pm',6,58,118,'Power: I²C','y'],['can',6,106,118,'CAN: V·I·RPM·T','y'],['esp',158,58,84,'ESP32-S3','z'],['web',276,10,118,'Wi-Fi web UI','z'],['rep',276,58,118,'PDF / CSV','z'],['safe',276,106,118,'Watchdog·E-stop','x'],['dut',158,160,84,'Motor (DUT)','x']],
+    [['lc','esp','y'],['pm','esp','y'],['can','esp','y'],['esp','web','z'],['esp','rep','z'],['esp','safe','x'],['esp','dut','x','CAN / PWM']]),
+  spec:[['Controller','ESP32-S3'],['Motor bus','CAN + PWM'],['Thrust','load cell'],['Power','FC power module over I²C'],['Telemetry','V · I · RPM · temp over CAN'],['Output','live graphs · PDF / CSV reports'],['Safety','watchdog · E-stop cutoff · secured Wi-Fi']],
+  stack:['ESP32-S3','CAN bus','I²C','Web dashboard','Data logging','Safety interlocks']}
+];
+document.getElementById('mods').innerHTML=M.map(m=>`
+<article class="mod frame${m.wide?' wide':''}" style="--k:var(--${m.c});--c:var(--${m.c})">
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="id"><b>${m.id}</b><span>sveltoz · 2026</span></div>
+  <h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p>
+  ${m.wide?tb(m.spec)+chips(m.stack):''}
+ </div>
+ <div style="display:flex;flex-direction:column;gap:14px"><div class="dia">${m.dia}</div>${m.wide?'':tb(m.spec)+chips(m.stack)}</div>
+</article>`).join('');
+
+/* ---------- projects ---------- */
+const P=[
+ {id:'irrigation',cat:['embedded','cad'],kind:['personal','2026-05'],title:'Solar-powered smart irrigation node',
+  desc:'An off-grid ESP32 node that decides when to water. It combines soil-moisture readings with live weather forecasts, so the pump stays off when rain is coming. A mobile app sets crop-specific thresholds and allows a manual override, in several languages.',
+  spec:[['Backup','30+ days off-grid'],['Duty cycle','5 min deep sleep'],['Power','solar + 2× 3.7 V Li-ion'],['Failsafe','runs locally on Wi-Fi loss']],
+  role:'Everything: enclosure CAD, power design, firmware and the mobile app integration.',
+  stack:['ESP32','Deep sleep','Weather API','Fusion 360','3D printing'],
+  media:[['img','irrigation-solar.jpg','Solar panel array on top of the weatherproof enclosure','IOT_NODE · exterior'],['img','irrigation-internals.jpg','Enclosure internals: twin 18650 cells, ESP32 and sensor modules','IOT_NODE · internals'],['img','irrigation-xray.jpg','See-through view with the ESP32 and soil probes','IOT_NODE · x-ray view']]},
+ {id:'rover',cat:['robotics','cad'],kind:['own design','2026'],title:'6-wheel explorer rover',
+  desc:'A six-wheel rover for agricultural fields and rough terrain. Two large side frames carry a geared DC motor at each wheel, and a triangulated tube-frame deck holds the payload and sensors. It rolls over ridges, clods and ruts that stop ordinary wheeled robots.',
+  spec:[['Wheels','6, independently driven'],['Obstacle clearance','5–7 cm'],['Frame','twin side frames'],['Deck','triangulated tube frame']],
+  role:'Concept, mechanism layout and full CAD assembly in Fusion 360.',
+  stack:['Fusion 360','Mechanism design','Off-road mobility','Agri-robotics'],
+  media:[['img','stair-chassis.jpg','Six-wheel explorer rover CAD render','ROVER_6WD.f3d']]},
+ {id:'arm',cat:['robotics','cad'],kind:['qodearis research','2025–26'],title:'Multi-DOF robotic arm and grippers',
+  desc:'Arm and end-effector design for a research robotics platform: a multi-joint arm with housed actuators, plus two servo-driven gripper concepts for different grasping tasks.',
+  spec:[['Arm','multi-DOF assembly'],['Grippers','2 designs'],['Linkage','4-bar parallel jaw'],['Actuation','servo-driven claw']],
+  role:'Mechanical CAD in Fusion 360, with schematics for the motor drivers and MCU interfaces.',
+  stack:['Fusion 360','Mechanism design','KiCAD','SPI / I²C'],
+  media:[['img','arm.jpg','Multi-DOF robotic arm CAD render','ARM_ASSY','fit'],['img','gripper.jpg','Four-bar parallel gripper exploded view','GRIPPER_4BAR · exploded','fit'],['img','claw.jpg','Servo-driven C-shaped claw, top view','CLAW_SERVO · top','fit']]},
+ {id:'soccer',cat:['robotics','embedded'],kind:['competition','2025-02'],title:'Wireless robo-soccer bot',
+  desc:'A fast, rugged robot for robo-soccer: a bolted aluminium-channel chassis with a sheet-metal ball guide, a two-wheel differential drive and a custom ESP32 control board.',
+  spec:[['Control','ESP32, wireless'],['Drive','differential, 2 wheels'],['Chassis','bolted aluminium'],['Power','LiPo, XT60']],
+  role:'Chassis design and fabrication, electronics layout and drive firmware.',
+  stack:['ESP32','Motor drivers','Fabrication','Embedded C'],
+  media:[['img','soccer-field.jpg','Robot on the field facing the ball','on field'],['img','soccer-top.jpg','Top view showing the ESP32 board, drivers and battery','top · electronics'],['img','soccer-arena.jpg','Robot in the arena before a match','arena']]},
+ {id:'mecanum',cat:['robotics','embedded'],kind:['personal','2024-11'],title:'Mecanum-drive omnidirectional robot',
+  desc:'A four-wheel mecanum platform that drives forwards, sideways and diagonally, and spins in place. Each wheel is driven independently and mixed in firmware.',
+  spec:[['Wheels','4× mecanum'],['Motion','holonomic, 3-DOF'],['Power','onboard Li-ion'],['Control','per-wheel speed mixing']],
+  role:'Build, wiring and the kinematic mixing code.',
+  stack:['Kinematics','Motor control','Embedded'],
+  media:[['vid','mecanum.mp4','Mecanum robot driving and strafing in a corridor','mecanum-poster.jpg']]}
+];
+const md=x=>x[0]==='vid'
+ ?`<div><video src="assets/${x[1]}" poster="assets/${x[3]}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(x[2])}"></video><span class="cap">live test · strafing</span></div>`
+ :`<div><img data-zoom class="${x[4]||''}" src="assets/${x[1]}" alt="${esc(x[2])}"><span class="cap">${esc(x[3])}</span></div>`;
+const pad=n=>String(n).padStart(2,'0');
+document.getElementById('projects').innerHTML=P.map(p=>`
+<article class="proj" data-cat="${p.cat.join(' ')}" id="${p.id}">
+ <div class="media frame"><div class="gal">${p.media.map(md).join('')}</div>
+  ${p.media.length>1?`<span class="count">01 / ${pad(p.media.length)}</span><div class="gnav"><button aria-label="Previous image" data-d="-1">‹</button><button aria-label="Next image" data-d="1">›</button></div>`:''}</div>
+ <div class="info"><div class="kind">${p.kind.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+  <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>${tb(p.spec)}
+  <p class="role"><strong>My role:</strong> ${esc(p.role)}</p>${chips(p.stack)}</div>
+</article>`).join('');
+
+document.querySelectorAll('.media').forEach(m=>{
+ const g=m.querySelector('.gal'),c=m.querySelector('.count');if(!c)return;
+ const n=g.children.length,idx=()=>Math.round(g.scrollLeft/g.clientWidth);
+ m.querySelectorAll('.gnav button').forEach(b=>b.addEventListener('click',()=>{
+  const i=Math.max(0,Math.min(n-1,idx()+ +b.dataset.d));g.scrollTo({left:i*g.clientWidth,behavior:'smooth'})}));
+ g.addEventListener('scroll',()=>{c.textContent=`${pad(idx()+1)} / ${pad(n)}`},{passive:true});
+ g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();m.querySelector(`[data-d="${e.key==='ArrowRight'?1:-1}"]`).click()}});
+});
+
+const fb=document.querySelectorAll('.filters button');
+fb.forEach(b=>b.addEventListener('click',()=>{
+ fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.proj').forEach(p=>p.hidden=b.dataset.f!=='all'&&!p.dataset.cat.split(' ').includes(b.dataset.f));
+}));
+
+const S=[
+ ['robotics','--y',['ROS 2','SLAM','Sensor fusion','PID control','Autonomous navigation','Kinematics','LiDAR']],
+ ['drones / uav','--z',['Airframe design','Autodesk CFD','Flight controller integration','ESC & power systems','Autonomous flight']],
+ ['embedded','--x',['ESP32 (S3 / P4)','Raspberry Pi','Arduino','KiCAD PCB','CAN','SPI / I²C / UART','PWM','Low-power firmware']],
+ ['mechanical','--y',['Fusion 360','SolidWorks','3D printing','Mechanism design','Fabrication','Servo / stepper systems']],
+ ['code & vision','--z',['C / C++','Embedded C','Python','Java','OpenCV','YOLO','TensorFlow','Tesseract OCR']]
+];
+document.getElementById('skillgrid').innerHTML=S.map((s,i)=>`<div class="frame" style="--k:var(${s[1]});--c:var(${s[1]})"><h3><span>${esc(s[0])}</span><b>${pad(s[2].length)}</b></h3><p>${s[2].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p></div>`).join('');
+
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-zoom]');if(t){li.src=t.src;li.alt=t.alt;lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+const hero=document.getElementById('top'),hx=document.getElementById('hx'),hy=document.getElementById('hy');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hx.textContent=String(Math.round(e.clientX-r.left)).padStart(4,'0');hy.textContent=String(Math.round(e.clientY-r.top)).padStart(4,'0')});
+}
+</script>
+</body>
+</html>
