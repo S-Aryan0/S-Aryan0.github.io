@@ -25,7 +25,8 @@ B.Tech Electronics & Telecommunication at PICT Pune (2024–28) · Mechanical & 
 - **Forest planner:** place the scrolls and R2 finds a route under the real 2026 rules
 - **Football pitch:** drive the robo-soccer bot and score, or watch its autopilot
 - **Navi-go in a 3D office:** it maps with LiDAR and replans around crates you drop
-- **Demos to operate:** PID line follower, mecanum base, robot arm, irrigation logic
+- **PID line follower:** tune the gains, race a timed lap and try for the top ten
+- **Demos to operate:** mecanum base, robot arm, irrigation logic
 
 ## Experience
 
